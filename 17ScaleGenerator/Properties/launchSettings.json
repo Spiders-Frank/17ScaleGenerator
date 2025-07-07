@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "17ScaleGenerator": {
+      "commandName": "Project",
+      "nativeDebugging": true
+    }
+  }
+}

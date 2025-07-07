@@ -1,0 +1,195 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace _17ScaleGenerator
+{
+    static class MusicTheory
+    {
+        static Note[] _standardNotes =
+        {
+            new Note("C", 4,    261.63f),
+            new Note("Db", 4,   277.02f),
+            new Note("C#", 4,   292.41f),
+            new Note("D", 4,    307.80f),
+            new Note("Eb", 4,   323.19f),
+            new Note("D#", 4,   338.58f),
+            new Note("E", 4,    353.97f),
+            new Note("F", 4,    369.36f),
+            new Note("Gb", 4,   384.75f),
+            new Note("F#", 4,   400.14f),
+            new Note("G", 4,    415.53f),
+            new Note("Ab", 4,   430.92f),
+            new Note("G#", 4,   446.31f),
+            new Note("A", 4,    461.70f),
+            new Note("Bb", 4,   477.09f),
+            new Note("A#", 4,   492.48f),
+            new Note("B", 4,    507.87f)
+        };
+
+        static List<MosScale> AllMosScales;
+
+        static MusicTheory()
+        {
+            AllMosScales = GenerateMosScales();
+        }
+
+        public static Note[] GetNotes()
+        {
+            return _standardNotes;
+        }
+
+        //Return all MOS classes of a given generator
+        public static List<string> GetMosClass(int generator)
+        {
+            IEnumerable<string> scalesQuery =
+                from scale in AllMosScales
+                where scale.Generator == generator
+                select scale.MOSStr;
+            return scalesQuery.ToList();
+        }
+
+        //Transpose note by number of steps.
+        public static Note Transpose(Note root, int steps)
+        {
+            // Find root index in _standard notes
+            int indexOfRoot;
+            int indexOfNote;
+            Note newNote;
+
+            for (indexOfRoot = 0; indexOfRoot < 17; indexOfRoot++)
+            {
+                if (_standardNotes[indexOfRoot] == root)
+                {
+                    //found it
+                    break;
+                }
+            }
+
+            // Increment root by steps
+            indexOfNote = indexOfRoot + steps;
+
+            // Create new note
+            newNote = _standardNotes[indexOfNote % 17].NoteDeepCopy();
+
+            // Check if note is in next octave
+            if (indexOfNote > 16)
+            {
+                newNote.Octave++;
+                newNote.Frequency *= 2;
+            }
+
+            return newNote;
+        }
+
+        //Find scale. Convert steps to Notes.
+        public static Note[] ScaleNotes( Note root, int generator, int[] mos)
+        {
+            List<Note> scale = new List<Note>();
+            MosScale selectedScale;
+            int stepsTotal = 0;
+
+            selectedScale = AllMosScales.Find(x =>
+                (x.Generator == generator) &
+                (x.MOS[0] == mos[0]) &
+                (x.MOS[1] == mos[1]));
+
+            scale.Add(root);
+            foreach (int step in selectedScale.Steps)
+            {
+                stepsTotal += step;
+                scale.Add(Transpose(root, stepsTotal));
+            }
+
+            return scale.ToArray();
+        }
+
+        //Create and store all MosScales.
+        public static List<MosScale> GenerateMosScales()
+        {
+            List<MosScale> allScales = new List<MosScale>();
+
+            for (int generator = 1; generator < 17; generator++)
+            {
+                List<int> scaleSteps = new List<int>();
+                MosScale tempScale;
+                int large, small;
+                int remainder = 17 - generator;
+
+                if (generator > remainder)
+                {
+                    large = generator;
+                    small = remainder;
+                }
+                else
+                {
+                    large = remainder;
+                    small = generator;
+                }
+
+                scaleSteps.Add(generator);
+                scaleSteps.Add(remainder);
+
+                tempScale = new MosScale(generator, new int[] { 1, 1 }, scaleSteps);
+
+                while (!(large == 1 & small == 1))
+                {
+                    allScales.Add(tempScale);
+                    //System.Diagnostics.Debug.WriteLine(tempScale);
+
+                    tempScale = ScaleIterator(tempScale);
+                    large = tempScale.Large;
+                    small = tempScale.Small;
+                }
+            }
+
+            return allScales;
+        }
+
+        //Create next scale in hierachy.
+        private static MosScale ScaleIterator(MosScale scaleA)
+        {
+            List<int> scaleStepsA = scaleA.Steps;
+            List<int> scaleStepsB = new List<int>();
+            int large, small, l, s;
+
+            large = scaleA.Large;
+            small = scaleA.Small;
+
+            for (int i = 0; i < scaleStepsA.Count; i++)
+            {
+                if (scaleStepsA[i] == large)
+                {
+                    if (scaleA.Generator > 8 ^ scaleA.MOS[0] > 1)
+                    {
+                        scaleStepsB.Add(large - small);
+                        scaleStepsB.Add(small);
+                    }
+                    else
+                    {
+                        scaleStepsB.Add(small);
+                        scaleStepsB.Add(large - small);
+                    }
+                }
+                else
+                {
+                    scaleStepsB.Add(small);
+                }
+            }
+
+            large = large - small;
+
+            if (small > large)
+            {
+                (large, small) = (small, large);
+            }
+
+            l = scaleStepsB.Where(x => x == large).Count();
+            s = scaleStepsB.Where(x => x == small).Count();
+
+            return new MosScale(scaleA.Generator, new int[] { l, s }, scaleStepsB);
+        }
+    }
+}
