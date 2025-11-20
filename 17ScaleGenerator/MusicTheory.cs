@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,23 +11,23 @@ namespace _17ScaleGenerator
     {
         static Note[] _standardNotes =
         {
-            new Note("C", 4,    261.63f),
-            new Note("Db", 4,   277.02f),
-            new Note("C#", 4,   292.41f),
-            new Note("D", 4,    307.80f),
-            new Note("Eb", 4,   323.19f),
-            new Note("D#", 4,   338.58f),
-            new Note("E", 4,    353.97f),
-            new Note("F", 4,    369.36f),
-            new Note("Gb", 4,   384.75f),
-            new Note("F#", 4,   400.14f),
-            new Note("G", 4,    415.53f),
-            new Note("Ab", 4,   430.92f),
-            new Note("G#", 4,   446.31f),
-            new Note("A", 4,    461.70f),
-            new Note("Bb", 4,   477.09f),
-            new Note("A#", 4,   492.48f),
-            new Note("B", 4,    507.87f)
+            new Note("C", 4,    261.63f, 0),
+            new Note("Db", 4,   277.02f, 1),
+            new Note("C#", 4,   292.41f, 2),
+            new Note("D", 4,    307.80f, 3),
+            new Note("Eb", 4,   323.19f, 4),
+            new Note("D#", 4,   338.58f, 5),
+            new Note("E", 4,    353.97f, 6),
+            new Note("F", 4,    369.36f, 7),
+            new Note("Gb", 4,   384.75f, 8),
+            new Note("F#", 4,   400.14f, 9),
+            new Note("G", 4,    415.53f, 10),
+            new Note("Ab", 4,   430.92f, 11),
+            new Note("G#", 4,   446.31f, 12),
+            new Note("A", 4,    461.70f, 13),
+            new Note("Bb", 4,   477.09f, 14),
+            new Note("A#", 4,   492.48f, 15),
+            new Note("B", 4,    507.87f, 16)
         };
 
         static List<MosScale> AllMosScales;
@@ -97,10 +98,12 @@ namespace _17ScaleGenerator
                 (x.MOS[1] == mos[1]));
 
             scale.Add(root);
+            scale.Last().Degree = 0;
             foreach (int step in selectedScale.Steps)
             {
                 stepsTotal += step;
                 scale.Add(Transpose(root, stepsTotal));
+                scale.Last().Degree = stepsTotal;
             }
 
             return scale.ToArray();

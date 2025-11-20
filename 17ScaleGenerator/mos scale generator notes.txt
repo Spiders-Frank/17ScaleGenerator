@@ -1,0 +1,277 @@
+17 Scale generator in C#
+A tool that generates 17edo mos scales and plays them.
+
+Classes needed
+	Note
+	MusicTheory
+	Sequence player
+	Sequence maker
+
+Note - Storage class
+	Note name	- string? enum?
+	Octave		- int
+	Frequency	- float?
+
+MusicTheory
+	Sequence generator
+	Interval solver
+
+Sequence Player
+	Generates audio
+	Plays notes
+	Plays note sequence
+
+I didn't consider that this would be event based.
+So far, I've
+	written the Note class
+	Stored the standard note sequence in music theory
+	Created the player class
+The player class was more complicated than I thought. I hadn't considered how
+I would generate the sounds, or that I would need the sounds playing
+asynchronously from the UI thread.
+
+Moss scales
+I would like to generate them hierachically using a
+	generator
+	Ls
+	Ss
+
+step #1
+The generator is step 1.
+17 notes are divided into generator and remainder.
+If the scale is 1L 1S the process ends here.
+
+step #2
+If there is more than one S, subdivide the L
+
+I'm giving up on calculating scales. I think it will be easier to just hard
+code them. I can revist later if I need to.
+This page provides some guidance on how to implement that calculator.
+https://en.xen.wiki/w/Recursive_structure_of_MOS_scales#Proofs
+
+I want to access the scales with two dropdowns.
+	Generator
+	Ls and Ss
+Selecting the generator in the first dropdown will populate the second dropdown
+which will be sorted by number of steps.
+
+I'm figuring out how to store and access the scales.
+I think I'll make a custom type.
+	Generator	- int between 1 and 16.
+	Ls and Ss	- int[] between 1 and 15.
+	Steps		- int[] between 1 and 15.
+I will need a comparitor.
+
+Well, I started entering the scales manually and immediately got board.
+I had a breakthrough, it's much easier to generate every scale of a given
+generator than it is to generate a single scale.
+So I've gotten that working... mostly.
+
+The generator works for special cases where Ls is 1 or Ss is 1.
+These are scales where the whole thing is considered one chunk.
+In scales that are broken into chunks, the generator creates the right
+number of Ls and Ss but in the wrong order and chunks are not considered.
+
+I've mostly managed to fudge it.
+My results match the rectangular hororgram on:
+https://en.xen.wiki/w/MOS_scales_of_17edo
+
+5 7,3 doesn't match the circular hororgram
+6 3,5 is anomalous
+7 5,7 is anomalous
+
+The code is working as expected. Those scales as listed are anomalous.
+It might be to do with bright and dark modes.
+I should recheck recursive structure/Chunking operation, to see if those cases
+stand out according to those rules.
+
+I feel I've spent too long on this project, so I will ignore those anomalies.
+Because it is simpler to generate all mos scales of a generator, I think there
+are two ways to continue.
+	a. Generate all scales on initializing.
+	b. Generate scales belonging to a generator when a generator is selected.
+Option a. Generation will only need to run once. To return notes, I will need to
+select a scale from a collection of all scales, then transpose notes from the root.
+Option b. Generation will occur each time the user selects a generator. To
+return notes I will need to generate all relevant scales, select a scale from
+just that generator's scales then transpose notes from root.
+
+I'm selecting a scale using the ui and generating notes.
+However the notes played do not seem right and they are playing way too slow.
+
+The scale:
+	C 3 1+4
+	3,3,3,3,5
+
+Is generating the notes:
+	C
+	D
+	E
+	F#
+	G#
+	Db 5
+
+That's 6 notes? From 5 steps.
+
+It should be:
+	C
+	D
+	E
+	F#
+	G#
+	C 5
+
+I think that's everything working ok.
+I fixed the issue by implementing and using deepcopy before changing a note.
+Figured out the ADSR. Turns out it's just AR, and you need to manually release
+before sleeping the thread.
+
+Todo:
+	-Display some info about the selected scale or note.
+	-Make sure I can't dial in an illegal scale by selecting parameters out of
+	order.
+	-Click individual notes to play them.
+	-Let the user just get all the notes.
+	xReplace the Note[] with List<Note> in MosScale Class. Everytime I call
+	that array I convert it to a list first thing.
+	xComments
+Last modified 09/11/23
+
+01/05/25_______________________________________________________________________
+I think the biggest problem at the moment is that the vibes are off, or
+non-existant. The program is functionally generating a scale, but it could do a
+lot more to help me use it.
+	-Playing the scale plays one note at a time with a break between each.
+	It's supposed to give me the vibe of the scale and it is too robotic for
+	purpose.
+	It should be legato and maybe go up and down.
+	-I think an important aspect of learning microtonal systems is
+	understanding intervals and their relation to familiar 12 tone intervals.
+	Microtonal intervals can sound chaotic or unstable.
+	For ease of use it is important to identify consonant intervals that are
+	close to thirds and fifths.
+	Those strong intervals can be useful building blocks to construct stranger
+	sounds around.
+	
+So, tasks:
+	-Make notes legato. Is that possible?
+	-Display interval information:
+		-Interval from root (easier)
+		-Let user select two note interval
+		-Let user select chord
+	-Play selected notes.
+
+Legato:
+Can I play multiple sounds with a wave out event?
+Currently PlayNote() waits for a note to finish playing before it returns and
+the next note can play.
+Increasing the release just makes the note longer, the function still waits for
+it to finish.
+If I dont wait for the note to finish, the next note interrupts.
+Possibly the issue is that the function is static, we do not create an instance
+each time it is called. It is one and each variable is one.
+If that's the limitation and it is not a limitation of the library, I can
+create a new function PlayNoteSequence, which will take the sequence of
+frequencies, create a sequence of NAudio objects and play them before
+returning.
+
+I might need two layers of asynchronicity.
+The sequence must be able to be cancelled by user input.
+Notes in the sequence need to run at the same time.
+
+Pain in the ass. I have to Play() the WaveOutEvent, but I need to trigger the
+adsr release from the AdsrSampleProvider object. I might need to retain one of
+each for each note I want to play.
+
+Ok. The key word "using" deletes a variable once it leaves scope. So I have
+ditched that.
+Now there are concurrent WaveOutEvents.
+I'm using Thread.Sleep() to enforce sustain and the time between notes.
+It's working, notes are played legato,
+but the sequence timing is irregular. Possibly threads are not
+exiting, or objects are not being cleared when they need to.
+
+17/09/25_______________________________________________________________________
+I want to fix the way asynchronous notes play, because what I have is
+unsatisfying. But I don't think that's can be the priority for a few reasons:
+	-It's a arcane, I might pass a whole session without figuring it out;
+	-Inevitably I will want to port this to mobile and this implementation
+	won't matter;
+	-I haven't worked on this for a while, so I want some easy wins to get me
+	back in the habbit;
+
+Instead I want to make the program more useful, more efficient and more
+attractive to employers. Broad strokes:
+	-Interval information and comparision to 12 tone systems.
+	-Unit tests.
+	-Create all octaves at once and store them.
+
+Interval information and comparision:
+This would go in it's own tab.
+The tab would have:
+	A bar representing the frequency spectrum of the octave.
+		Each note would be plotted as a coloured line.
+			The colour would indicate harmony/disonance or "stability"
+		There would be a coresponding plot of 12t notes.
+	The ability to select multiple notes to return interval information.
+
+Challenges:
+	How do I create the frequency plot ui element?
+		Probably easier to have a seperate list to select notes from.
+	How do I mathmatically measure harmony/dissonance or "stability"?
+		Are these the same thing?
+		I am using stability to mean how much and interval resolves or needs
+		resolving.
+
+19/11/25_______________________________________________________________________
+Ok. So for interval information the most basic first step would be numbering
+each note as it's step number.
+
+20/11/25_______________________________________________________________________
+I want the program to give information about consonance and dissonace.
+I did a bunch of reading and it seems very hard to understand consonance and
+disonance mathmatically.
+
+You can take the frequencies of the notes in the interval and divide to get a
+ratio. The most consonant intervals are 1:1 (1) and 2:1 (2), 3:2 (1.5) these
+are unison and octave and perfect fifth. Generally the smaller the intervals in
+the ratio the more consonant. However, that doesn't apply consistently and the
+ratios I'm working with are simplified so I don't think I can rely on this.
+
+I'm better just making a table like:
+	step(index)>	Interval name,	Consonance value
+I can just make a consonance value that feels good enough and then refine as I
+work with it.
+For now I want to be able to tell what intervals (relative to the root) will
+feel the strongest.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

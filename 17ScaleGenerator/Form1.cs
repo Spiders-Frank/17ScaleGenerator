@@ -11,8 +11,8 @@ namespace _17ScaleGenerator
             InitializeComponent();
             selectedNotes = MusicTheory.GetNotes();
             selectedRoot = selectedNotes[0];
-            selectedGenerator = 0;
-            selectedMOS = new int[] { 0, 0};
+            selectedGenerator = 1;
+            selectedMOS = new int[] { 1, 15};
         }
 
         private async void btnPlay_Click(object sender, EventArgs e)
@@ -29,7 +29,11 @@ namespace _17ScaleGenerator
         {
             string[] strNotes;
             selectedNotes = MusicTheory.ScaleNotes(selectedRoot, selectedGenerator, selectedMOS);
-            strNotes = selectedNotes.Select(x => x.Name).ToArray();
+            strNotes = selectedNotes.Select(x => x.Name + ' ' + x.Degree.ToString()).ToArray();
+
+            //Get all notes.
+            //Get index of each selected note.
+            //Subtract root
             lbxNotes.DataSource = strNotes;
         }
 

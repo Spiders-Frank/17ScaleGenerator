@@ -11,12 +11,14 @@ namespace _17ScaleGenerator
         string _name;
         int _octave;
         float _frequency;
+        int _degree;
 
-        public Note(string name,  int octave, float frequency)
+        public Note(string name,  int octave, float frequency, int degree)
         {
             _name = name;
             _octave = octave;
             _frequency = frequency;
+            _degree = degree;
         }
 
         public string Name
@@ -37,9 +39,15 @@ namespace _17ScaleGenerator
             set => _frequency = value;
         }
 
+        public int Degree
+        {
+            get => _degree;
+            set => _degree = value;
+        }
+
         public Note NoteDeepCopy()
         {
-            Note other = new Note(this._name, this._octave, this._frequency);
+            Note other = new Note(this._name, this._octave, this._frequency, this._degree);
             return other;
         }
     }
