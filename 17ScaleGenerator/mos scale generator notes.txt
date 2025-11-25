@@ -245,6 +245,128 @@ work with it.
 For now I want to be able to tell what intervals (relative to the root) will
 feel the strongest.
 
+break~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Minute Physics video___________________
+https://www.youtube.com/watch?v=tCsl6ZcY9ag
+Maybe this will have something useful.
+
+Harmony requires overtones (which raw sine waves don't have). That might be why
+I noted previously that the vibes were lacking.
+
+The western concept of harmony is based on the interactions between the
+overtones of string or pipe instruments.
+
+https://aatishb.com/dissonance/
+
+Conclusion:
+I'm not sure if this information has really helped with my goal.
+Even if I were to duplicate the dissonance graph there are anomalies within
+that don't line up with how we percieve consonance and dissonance.
+I can look at the graph and pick frequency intervals that the 12 tone system is
+built around. I can then see how close a given note is to the closest of those
+intervals.
+
+The big takeaway is that I need to switch up my sound synthesis to give myself
+the best chance at hearing what I need to.
+Things I can do:
+-	Do more research on basic wave types and their harmonics
+	Switching to a different wave type is super easy.
+-	I can look into additive synthesis in NAudio.
+	This would let me tune my sounds to be mathmatically ideal.
+	I don't know if that will translate to the best listening experience.
+	I wouldn't have to fundamentally change how sound is produced in the
+	program.
+	Maybe NAudio is already a pain in the ass and I would be better doing
+	something else.
+-	I could look for a library more suited to musical synthesis
+-	I could switch to using a guitar or piano sample.
+-	I can use Audacity to look at the harmonics of different sounds.
+
+I might be able to learn about synthesis in NAudio from this guy's project:
+https://www.youtube.com/watch?v=lC9x0nx6J4w
+https://github.com/Soshimo/synthesizer/tree/main
+
+25/11/25_______________________________________________________________________
+While I think that having my code programatically solve for consonance and
+dissonance would be cool and it might make my thing more extensible (other note
+systems), it is an endless rabit hole and won't benefit me that much.
+
+I want some easy wins today:
+	Interval from root names.												x
+	Highlight basic strongest intervals (octave, third, perfect fifth, fouth
+	sixth).
+		Double check how close each of these intervals are between 12 and 17
+		tone systems.
+		Check dissonance graph (aatishb) to see if any 17edo intervals are
+		uniquely consonant.
+	Check overtones of basic waveforms to see which lines up most usefully.
+
+Perfect Consonances Ratio:
+	Ratio___		12___		17___
+	Unisons			0			0
+	Octaves			2			2
+	Perfect 4th		1.33		1.32465277777
+	Perfect 5th		1.5			1.509
+	
+Perfect Consonances Cents:
+	Ratio___		12___		17___
+	Unisons			0			0
+	Octaves			1200		1200
+	Perfect 4th		500			494.1
+	Perfect 5th		700			705.9
+	
+17													12
+	Cents		Ratio			Name					Cents	Ratio
+00	0			1				Unison				0	0
+01	70.6		1.041623		Minor 2nd			1	100		1.059463
+02	141.2		1.084979
+03	211.8		1.130139		Major 2nd			2	200		1.122462
+04	282.4		1.177179		Minor 3rd			3	300		1.189207
+05	352.9		1.226106		Neutral 3rd
+06	423.5		1.27714			Major 3rd			4	400		1.259921
+07	494.1		1.330298		Perfect 4th			5	500		1.33484
+08	564.7		1.38567			Diminished 5th
+09	635.3		1.443345		Augmented 4th		6	600		1.414214
+10	705.9		1.503422		Perfect 5th			7	700		1.498307
+11	776.5		1.565999		Minor 6th			8	800		1.587401
+12	847.1		1.631181		Neutral 6th
+13	917.6		1.698977		Major 6th			9	900		1.681793
+14	988.2		1.769694		Minor 7th			10	1000	1.781797
+15	1085.8		1.872328		Neutral 7th
+16	1129.4		1.92008			Major 7th			11	1100	1.887749
+17	1200		2				Octave				12	1200	2
+
+Augmented second seems more dissonant than the 12tet and 17tet minor second.
+It is further from unisone and more easily perceived as two notes.
+
+Minor 3rd
+There is a minima on the dissonance graph at interval 1.2. 17edo hits 1.177
+and 1.226. 12tet hits 1.189 with the minor third (which is possibly more
+dissonant than the 17edo notes around it).
+
+Major 3rd
+12tet misses the 1.25 minima by ~0.01. It is still in the valley.
+17edo misses the 1.25 minima by ~0.03. It is on the next peak.
+
+Perfect 4th
+17tet is just a little closer to the 1.33 minima, but I'm not sure you could
+tell.
+
+Tritone
+There is a big plataue around 1.4. 12tet hits about the middle.
+17edo hits the plataue twice.
+
+Perfect 5th
+Both note systems have a perfect fifth very close to the 1.5 minima.
+
+So, 17edo hits the same minima as 12tet close enough. The intervals that are in
+both are also probably close enough to be interchangeable.
+
+I probably want to highlight octaves, unisons, perfect fourth perfect fifths.
+I don't know if I need to worry about major thirds and minor sixths or minor
+thirds and major sixths.
+
 
 
 

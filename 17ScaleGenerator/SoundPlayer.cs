@@ -40,7 +40,7 @@ namespace _17ScaleGenerator
 			{
 				Gain = 0.2,
 				Frequency = frequency,
-				Type = SignalGeneratorType.Sin
+				Type = SignalGeneratorType.Square
 			}.Take(TimeSpan.FromSeconds(1.5f));
 
 			/*

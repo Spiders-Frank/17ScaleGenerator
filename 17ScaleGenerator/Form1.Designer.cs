@@ -28,183 +28,148 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.btnPlay = new System.Windows.Forms.Button();
-            this.btnStop = new System.Windows.Forms.Button();
-            this.btnGenerateScales = new System.Windows.Forms.Button();
-            this.lbxGenerator = new System.Windows.Forms.ListBox();
-            this.lblGenerator = new System.Windows.Forms.Label();
-            this.lbxMOS = new System.Windows.Forms.ListBox();
-            this.lblMOS = new System.Windows.Forms.Label();
-            this.lblRoot = new System.Windows.Forms.Label();
-            this.lbxRoot = new System.Windows.Forms.ListBox();
-            this.lbxNotes = new System.Windows.Forms.ListBox();
-            this.lblNotes = new System.Windows.Forms.Label();
-            this.SuspendLayout();
+            btnPlay = new Button();
+            btnStop = new Button();
+            btnGenerateScales = new Button();
+            lbxGenerator = new ListBox();
+            lblGenerator = new Label();
+            lbxMOS = new ListBox();
+            lblMOS = new Label();
+            lblRoot = new Label();
+            lbxRoot = new ListBox();
+            lbxNotes = new ListBox();
+            lblNotes = new Label();
+            SuspendLayout();
             // 
             // btnPlay
             // 
-            this.btnPlay.Location = new System.Drawing.Point(632, 415);
-            this.btnPlay.Name = "btnPlay";
-            this.btnPlay.Size = new System.Drawing.Size(75, 23);
-            this.btnPlay.TabIndex = 0;
-            this.btnPlay.Text = "Play Sound";
-            this.btnPlay.UseVisualStyleBackColor = true;
-            this.btnPlay.Click += new System.EventHandler(this.btnPlay_Click);
+            btnPlay.Location = new Point(632, 415);
+            btnPlay.Name = "btnPlay";
+            btnPlay.Size = new Size(75, 23);
+            btnPlay.TabIndex = 0;
+            btnPlay.Text = "Play Sound";
+            btnPlay.UseVisualStyleBackColor = true;
+            btnPlay.Click += btnPlay_Click;
             // 
             // btnStop
             // 
-            this.btnStop.Location = new System.Drawing.Point(713, 415);
-            this.btnStop.Name = "btnStop";
-            this.btnStop.Size = new System.Drawing.Size(75, 23);
-            this.btnStop.TabIndex = 1;
-            this.btnStop.Text = "Stop";
-            this.btnStop.UseVisualStyleBackColor = true;
-            this.btnStop.Click += new System.EventHandler(this.btnStop_Click);
+            btnStop.Location = new Point(713, 415);
+            btnStop.Name = "btnStop";
+            btnStop.Size = new Size(75, 23);
+            btnStop.TabIndex = 1;
+            btnStop.Text = "Stop";
+            btnStop.UseVisualStyleBackColor = true;
+            btnStop.Click += btnStop_Click;
             // 
             // btnGenerateScales
             // 
-            this.btnGenerateScales.Location = new System.Drawing.Point(551, 415);
-            this.btnGenerateScales.Name = "btnGenerateScales";
-            this.btnGenerateScales.Size = new System.Drawing.Size(75, 23);
-            this.btnGenerateScales.TabIndex = 2;
-            this.btnGenerateScales.Text = "Generate Scales";
-            this.btnGenerateScales.UseVisualStyleBackColor = true;
-            this.btnGenerateScales.Click += new System.EventHandler(this.btnGenerateScales_Click);
+            btnGenerateScales.Location = new Point(551, 415);
+            btnGenerateScales.Name = "btnGenerateScales";
+            btnGenerateScales.Size = new Size(75, 23);
+            btnGenerateScales.TabIndex = 2;
+            btnGenerateScales.Text = "Generate Scales";
+            btnGenerateScales.UseVisualStyleBackColor = true;
+            btnGenerateScales.Click += btnGenerateScales_Click;
             // 
             // lbxGenerator
             // 
-            this.lbxGenerator.FormattingEnabled = true;
-            this.lbxGenerator.ItemHeight = 15;
-            this.lbxGenerator.Items.AddRange(new object[] {
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "8",
-            "9",
-            "10",
-            "11",
-            "12",
-            "13",
-            "14",
-            "15",
-            "16"});
-            this.lbxGenerator.Location = new System.Drawing.Point(139, 44);
-            this.lbxGenerator.Name = "lbxGenerator";
-            this.lbxGenerator.Size = new System.Drawing.Size(120, 394);
-            this.lbxGenerator.TabIndex = 3;
-            this.lbxGenerator.SelectedIndexChanged += new System.EventHandler(this.lbxGenerator_SelectedIndexChanged);
+            lbxGenerator.FormattingEnabled = true;
+            lbxGenerator.ItemHeight = 15;
+            lbxGenerator.Items.AddRange(new object[] { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16" });
+            lbxGenerator.Location = new Point(139, 44);
+            lbxGenerator.Name = "lbxGenerator";
+            lbxGenerator.Size = new Size(120, 394);
+            lbxGenerator.TabIndex = 3;
+            lbxGenerator.SelectedIndexChanged += lbxGenerator_SelectedIndexChanged;
             // 
             // lblGenerator
             // 
-            this.lblGenerator.AutoSize = true;
-            this.lblGenerator.Location = new System.Drawing.Point(139, 11);
-            this.lblGenerator.Name = "lblGenerator";
-            this.lblGenerator.Size = new System.Drawing.Size(93, 15);
-            this.lblGenerator.TabIndex = 4;
-            this.lblGenerator.Text = "Select Generator";
+            lblGenerator.AutoSize = true;
+            lblGenerator.Location = new Point(139, 11);
+            lblGenerator.Name = "lblGenerator";
+            lblGenerator.Size = new Size(93, 15);
+            lblGenerator.TabIndex = 4;
+            lblGenerator.Text = "Select Generator";
             // 
             // lbxMOS
             // 
-            this.lbxMOS.FormattingEnabled = true;
-            this.lbxMOS.ItemHeight = 15;
-            this.lbxMOS.Items.AddRange(new object[] {
-            " "});
-            this.lbxMOS.Location = new System.Drawing.Point(266, 45);
-            this.lbxMOS.Name = "lbxMOS";
-            this.lbxMOS.Size = new System.Drawing.Size(120, 394);
-            this.lbxMOS.TabIndex = 5;
-            this.lbxMOS.SelectedIndexChanged += new System.EventHandler(this.lbxMOS_SelectedIndexChanged);
+            lbxMOS.FormattingEnabled = true;
+            lbxMOS.ItemHeight = 15;
+            lbxMOS.Items.AddRange(new object[] { " " });
+            lbxMOS.Location = new Point(266, 45);
+            lbxMOS.Name = "lbxMOS";
+            lbxMOS.Size = new Size(120, 394);
+            lbxMOS.TabIndex = 5;
+            lbxMOS.SelectedIndexChanged += lbxMOS_SelectedIndexChanged;
             // 
             // lblMOS
             // 
-            this.lblMOS.AutoSize = true;
-            this.lblMOS.Location = new System.Drawing.Point(265, 11);
-            this.lblMOS.Name = "lblMOS";
-            this.lblMOS.Size = new System.Drawing.Size(39, 15);
-            this.lblMOS.TabIndex = 6;
-            this.lblMOS.Text = "Scales";
+            lblMOS.AutoSize = true;
+            lblMOS.Location = new Point(265, 11);
+            lblMOS.Name = "lblMOS";
+            lblMOS.Size = new Size(39, 15);
+            lblMOS.TabIndex = 6;
+            lblMOS.Text = "Scales";
             // 
             // lblRoot
             // 
-            this.lblRoot.AutoSize = true;
-            this.lblRoot.Location = new System.Drawing.Point(12, 11);
-            this.lblRoot.Name = "lblRoot";
-            this.lblRoot.Size = new System.Drawing.Size(66, 15);
-            this.lblRoot.TabIndex = 8;
-            this.lblRoot.Text = "Select Root";
+            lblRoot.AutoSize = true;
+            lblRoot.Location = new Point(12, 11);
+            lblRoot.Name = "lblRoot";
+            lblRoot.Size = new Size(66, 15);
+            lblRoot.TabIndex = 8;
+            lblRoot.Text = "Select Root";
             // 
             // lbxRoot
             // 
-            this.lbxRoot.FormattingEnabled = true;
-            this.lbxRoot.ItemHeight = 15;
-            this.lbxRoot.Items.AddRange(new object[] {
-            "C",
-            "Db",
-            "C#",
-            "D",
-            "Eb",
-            "D#",
-            "E",
-            "F",
-            "Gb",
-            "F#",
-            "G",
-            "Ab",
-            "G#",
-            "A",
-            "Bb",
-            "A#",
-            "B"});
-            this.lbxRoot.Location = new System.Drawing.Point(12, 44);
-            this.lbxRoot.Name = "lbxRoot";
-            this.lbxRoot.Size = new System.Drawing.Size(120, 394);
-            this.lbxRoot.TabIndex = 7;
-            this.lbxRoot.SelectedIndexChanged += new System.EventHandler(this.lbxRoot_SelectedIndexChanged);
+            lbxRoot.FormattingEnabled = true;
+            lbxRoot.ItemHeight = 15;
+            lbxRoot.Items.AddRange(new object[] { "C", "Db", "C#", "D", "Eb", "D#", "E", "F", "Gb", "F#", "G", "Ab", "G#", "A", "Bb", "A#", "B" });
+            lbxRoot.Location = new Point(12, 44);
+            lbxRoot.Name = "lbxRoot";
+            lbxRoot.Size = new Size(120, 394);
+            lbxRoot.TabIndex = 7;
+            lbxRoot.SelectedIndexChanged += lbxRoot_SelectedIndexChanged;
             // 
             // lbxNotes
             // 
-            this.lbxNotes.FormattingEnabled = true;
-            this.lbxNotes.ItemHeight = 15;
-            this.lbxNotes.Items.AddRange(new object[] {
-            " "});
-            this.lbxNotes.Location = new System.Drawing.Point(392, 45);
-            this.lbxNotes.Name = "lbxNotes";
-            this.lbxNotes.Size = new System.Drawing.Size(120, 394);
-            this.lbxNotes.TabIndex = 9;
+            lbxNotes.FormattingEnabled = true;
+            lbxNotes.ItemHeight = 15;
+            lbxNotes.Items.AddRange(new object[] { " " });
+            lbxNotes.Location = new Point(392, 45);
+            lbxNotes.Name = "lbxNotes";
+            lbxNotes.Size = new Size(153, 394);
+            lbxNotes.TabIndex = 9;
             // 
             // lblNotes
             // 
-            this.lblNotes.AutoSize = true;
-            this.lblNotes.Location = new System.Drawing.Point(392, 11);
-            this.lblNotes.Name = "lblNotes";
-            this.lblNotes.Size = new System.Drawing.Size(38, 15);
-            this.lblNotes.TabIndex = 10;
-            this.lblNotes.Text = "Notes";
+            lblNotes.AutoSize = true;
+            lblNotes.Location = new Point(392, 11);
+            lblNotes.Name = "lblNotes";
+            lblNotes.Size = new Size(38, 15);
+            lblNotes.TabIndex = 10;
+            lblNotes.Text = "Notes";
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.lblNotes);
-            this.Controls.Add(this.lbxNotes);
-            this.Controls.Add(this.lblRoot);
-            this.Controls.Add(this.lbxRoot);
-            this.Controls.Add(this.lblMOS);
-            this.Controls.Add(this.lbxMOS);
-            this.Controls.Add(this.lblGenerator);
-            this.Controls.Add(this.lbxGenerator);
-            this.Controls.Add(this.btnGenerateScales);
-            this.Controls.Add(this.btnStop);
-            this.Controls.Add(this.btnPlay);
-            this.Name = "Form1";
-            this.Text = "17 EDO MOS Generator";
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(800, 450);
+            Controls.Add(lblNotes);
+            Controls.Add(lbxNotes);
+            Controls.Add(lblRoot);
+            Controls.Add(lbxRoot);
+            Controls.Add(lblMOS);
+            Controls.Add(lbxMOS);
+            Controls.Add(lblGenerator);
+            Controls.Add(lbxGenerator);
+            Controls.Add(btnGenerateScales);
+            Controls.Add(btnStop);
+            Controls.Add(btnPlay);
+            Name = "Form1";
+            Text = "17 EDO MOS Generator";
+            ResumeLayout(false);
+            PerformLayout();
 
         }
 

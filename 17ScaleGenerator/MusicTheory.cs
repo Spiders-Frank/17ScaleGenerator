@@ -29,6 +29,28 @@ namespace _17ScaleGenerator
             new Note("A#", 4,   492.48f, 15),
             new Note("B", 4,    507.87f, 16)
         };
+        // Interval names. Index corresponds with interval steps.
+        static string[] _intervals =
+        {
+            "Unison",
+            "Minor 2nd",
+            "Neutral 2nd",
+            "Major 2nd",
+            "Minor 3rd",
+            "Diminished 4th",
+            "Major 3rd",
+            "Perfect 4th",
+            "Diminished 5th",
+            "Augmented 4th",
+            "Perfect 5th",
+            "Minor 6th",
+            "Augmented 5th",
+            "Major 6th",
+            "Minor 7th",
+            "Diminished 8ve",
+            "Major 7th",
+            "Octave"
+        };
 
         static List<MosScale> AllMosScales;
 
@@ -107,6 +129,11 @@ namespace _17ScaleGenerator
             }
 
             return scale.ToArray();
+        }
+
+        public static string IntervalName(int steps)
+        {
+            return _intervals[steps];
         }
 
         //Create and store all MosScales.

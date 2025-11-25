@@ -29,7 +29,7 @@ namespace _17ScaleGenerator
         {
             string[] strNotes;
             selectedNotes = MusicTheory.ScaleNotes(selectedRoot, selectedGenerator, selectedMOS);
-            strNotes = selectedNotes.Select(x => x.Name + ' ' + x.Degree.ToString()).ToArray();
+            strNotes = selectedNotes.Select(x => x.Name + ' ' + x.Degree.ToString() + ' ' + MusicTheory.IntervalName(x.Degree)).ToArray();
 
             //Get all notes.
             //Get index of each selected note.
