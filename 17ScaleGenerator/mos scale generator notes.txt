@@ -367,8 +367,45 @@ I probably want to highlight octaves, unisons, perfect fourth perfect fifths.
 I don't know if I need to worry about major thirds and minor sixths or minor
 thirds and major sixths.
 
+26/11/25_______________________________________________________________________
+Goals:
+	Compare overtones of basic waves forms.
+	Highlight Strong intervals.
 
+I am generating 440hz tones in Audacity and checking the frequency analysis.
+An ideal set of overtones should be:
+f, f*2, f*3, f*4, f*5, etc
+[440, 880, 1320, 1760, 2200, 2640]
 
+Sine: f
+[440]	-	This is expected. I just wanted to confirm my methodology.
+
+Square: f, f*3, f*5, f*7, f*9, f*11
+[440, 1317, 2202, 3078, 3957, 4841]
+
+Saw: f, f*2, f*3, f*4, f*5, f*6
+[440, 881, 1317, 1759, 2202, 2642]
+
+Triangle: f, f*3, f*5, f*7, f*9, f*11
+[440, 1318, 2207, 3079, 3967, 4841]
+
+Looks like the saw wave matches the overtones we want.
+I have switch the tone generator to a saw wave.
+
+I've written a function which determines if an interval is strong or not.
+This won't work well with my ListBox implementation.
+This feature seems less important now that I'm displaying interval names and
+steps.
+After looking at the listbox documentation I can probably make that element
+work better:
+	Change it to be multicolumn.
+	Set the selection mode to allow multiple.
+
+listBox1.SelectionMode = SelectionMode.MultiExtended;
+https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.listbox?view=windowsdesktop-10.0
+
+Once I can select multiple notes, I can display interval and chord information.
+That will be very useful.
 
 
 

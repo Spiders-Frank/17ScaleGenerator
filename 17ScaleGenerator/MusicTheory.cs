@@ -136,6 +136,18 @@ namespace _17ScaleGenerator
             return _intervals[steps];
         }
 
+        public static int IntervalStrength(string name)
+        {
+            int strength = 0;
+            string[] strongIntervals = { "Unison", "Perfect 4th", "Perfect 5th", "Octave" };
+            if (strongIntervals.Contains(name))
+            {
+                strength = 9;
+            }
+
+            return strength;
+        }
+
         //Create and store all MosScales.
         public static List<MosScale> GenerateMosScales()
         {

@@ -38,9 +38,9 @@ namespace _17ScaleGenerator
 		{
 			var playingNote = new SignalGenerator()
 			{
-				Gain = 0.2,
+				Gain = 0.15,
 				Frequency = frequency,
-				Type = SignalGeneratorType.Square
+				Type = SignalGeneratorType.SawTooth
 			}.Take(TimeSpan.FromSeconds(1.5f));
 
 			/*
@@ -66,9 +66,9 @@ namespace _17ScaleGenerator
 			var wo = new WaveOutEvent();
 			wo.Init(playingNoteADSR);
 			wo.Play();
-			Thread.Sleep(70);               //Sustain
+			Thread.Sleep(80);               //Sustain
 			playingNoteADSR.Stop();         //Release.
-			Thread.Sleep(150);				//Wait before triggering next note.
+			Thread.Sleep(180);				//Wait before triggering next note.
 			//while (wo.PlaybackState == PlaybackState.Playing && _playing == true) { }
 		}
 
