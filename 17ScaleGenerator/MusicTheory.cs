@@ -131,23 +131,6 @@ namespace _17ScaleGenerator
             return scale.ToArray();
         }
 
-        public static string IntervalName(int steps)
-        {
-            return _intervals[steps];
-        }
-
-        public static int IntervalStrength(string name)
-        {
-            int strength = 0;
-            string[] strongIntervals = { "Unison", "Perfect 4th", "Perfect 5th", "Octave" };
-            if (strongIntervals.Contains(name))
-            {
-                strength = 9;
-            }
-
-            return strength;
-        }
-
         //Create and store all MosScales.
         public static List<MosScale> GenerateMosScales()
         {
@@ -232,6 +215,39 @@ namespace _17ScaleGenerator
             s = scaleStepsB.Where(x => x == small).Count();
 
             return new MosScale(scaleA.Generator, new int[] { l, s }, scaleStepsB);
+        }
+
+        public static string IntervalName(int steps)
+        {
+            return _intervals[steps];
+        }
+
+        public static int IntervalStrength(string name)
+        {
+            int strength = 0;
+            string[] strongIntervals = { "Unison", "Perfect 4th", "Perfect 5th", "Octave" };
+            if (strongIntervals.Contains(name))
+            {
+                strength = 9;
+            }
+
+            return strength;
+        }
+
+        public static string NoteIntervals(Note[] notes)
+        {
+            Note root = notes[0];
+            int rootSteps = root.Degree;
+            int intervalSteps = 0;
+            if (notes.Length > 1)
+            {
+                for (int i = 1; i < notes.Length; i++)
+                {
+                    intervalSteps = notes[i].Degree - rootSteps;
+                    System.Diagnostics.Debug.WriteLine(IntervalName(intervalSteps));
+                }
+            }
+            return "";
         }
     }
 }

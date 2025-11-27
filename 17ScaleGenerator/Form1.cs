@@ -2,22 +2,22 @@ namespace _17ScaleGenerator
 {
     public partial class Form1 : Form
     {
-        Note[] selectedNotes;
+        Note[] scaleNotes;
         Note selectedRoot;
         int selectedGenerator;
         int[] selectedMOS;
         public Form1()
         {
             InitializeComponent();
-            selectedNotes = MusicTheory.GetNotes();
-            selectedRoot = selectedNotes[0];
+            scaleNotes = MusicTheory.GetNotes();
+            selectedRoot = scaleNotes[0];
             selectedGenerator = 1;
-            selectedMOS = new int[] { 1, 15};
+            selectedMOS = new int[] { 1, 15 };
         }
 
         private async void btnPlay_Click(object sender, EventArgs e)
         {
-            await SoundPlayer.PlaySequenceAsync(selectedNotes);
+            await SoundPlayer.PlaySequenceAsync(scaleNotes);
         }
 
         private void btnStop_Click(object sender, EventArgs e)
@@ -28,8 +28,8 @@ namespace _17ScaleGenerator
         private void btnGenerateScales_Click(object sender, EventArgs e)
         {
             string[] strNotes;
-            selectedNotes = MusicTheory.ScaleNotes(selectedRoot, selectedGenerator, selectedMOS);
-            strNotes = selectedNotes.Select(x => x.Name + ' ' + x.Degree.ToString() + ' ' + MusicTheory.IntervalName(x.Degree)).ToArray();
+            scaleNotes = MusicTheory.ScaleNotes(selectedRoot, selectedGenerator, selectedMOS);
+            strNotes = scaleNotes.Select(x => x.Name + ' ' + x.Degree.ToString() + ' ' + MusicTheory.IntervalName(x.Degree)).ToArray();
 
             //Get all notes.
             //Get index of each selected note.
@@ -53,6 +53,17 @@ namespace _17ScaleGenerator
         {
             string[] mosStr = lbxMOS.Text.Split("+");
             selectedMOS = Array.ConvertAll(mosStr, x => int.Parse(x));
+        }
+
+        private void lbxNotes_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int[] selectedIndices = new int[lbxNotes.SelectedIndices.Count];
+            Note[] selectedNotes;
+            System.Diagnostics.Debug.WriteLine("Num notes selected = " + lbxNotes.SelectedIndices.Count.ToString());
+            lbxNotes.SelectedIndices.CopyTo(selectedIndices, 0);
+            System.Diagnostics.Debug.WriteLine("Indices selected = " + selectedIndices.ToString());
+            selectedNotes = selectedIndices.Select(scaleNotes.ElementAt).ToArray();
+            MusicTheory.NoteIntervals(selectedNotes);
         }
     }
 }

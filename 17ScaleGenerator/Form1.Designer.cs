@@ -138,8 +138,10 @@
             lbxNotes.Items.AddRange(new object[] { " " });
             lbxNotes.Location = new Point(392, 45);
             lbxNotes.Name = "lbxNotes";
+            lbxNotes.SelectionMode = SelectionMode.MultiSimple;
             lbxNotes.Size = new Size(153, 394);
             lbxNotes.TabIndex = 9;
+            lbxNotes.SelectedIndexChanged += lbxNotes_SelectedIndexChanged;
             // 
             // lblNotes
             // 

@@ -407,6 +407,27 @@ https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.listbox?view=w
 Once I can select multiple notes, I can display interval and chord information.
 That will be very useful.
 
+27/11/25_______________________________________________________________________
+Today I will work on the notes ListBox:
+	Change to multicolumn.
+	Set selection mode to allow multiple.
+	Solve selected intervals.
+	Solve selected chords.
+
+Notes should be multicolumn.
+It looks like multicolumn is just horizontal overflow and not seperate columns
+for holding sub-items.
+I want a columns:
+	Because each item has subvalues
+		Note name, steps from root, interval from root.
+	A columns will look neater and be easier to read.
+	I want to work with the items *in* the ListBox, not find them in the
+	selected notes? Is that a good idea?
+
+I think I'll skip this for now.
+This change doesn't add a lot of value compared to the other stuff.
+
+Selection mode: Allow multiple.
 
 
 
