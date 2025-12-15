@@ -234,20 +234,24 @@ namespace _17ScaleGenerator
             return strength;
         }
 
-        public static string NoteIntervals(Note[] notes)
+        public static List<string> NoteIntervals(Note[] notes)
         {
             Note root = notes[0];
             int rootSteps = root.Degree;
             int intervalSteps = 0;
+			List<string> intervalText = new List<string>();
+
             if (notes.Length > 1)
             {
                 for (int i = 1; i < notes.Length; i++)
                 {
                     intervalSteps = notes[i].Degree - rootSteps;
                     System.Diagnostics.Debug.WriteLine(IntervalName(intervalSteps));
-                }
+
+					intervalText.Add(IntervalName(intervalSteps));
+				}
             }
-            return "";
+            return intervalText;
         }
     }
 }

@@ -427,8 +427,20 @@ I want a columns:
 I think I'll skip this for now.
 This change doesn't add a lot of value compared to the other stuff.
 
-Selection mode: Allow multiple.
+Selection mode: Allow multiple. Easy.
 
+Solve intervals:
+Wow. I really take for granted how friendly python is.
+	ListBox.SelectedIndices returns a data structure specific to this context
+	and I can only do what they want with it.
+	I would love to just get a list of indicies, dump it to console and run a
+	lambda function to return the items I want.
+That's done.
+
+Next:
+Display intervals.
+Calculate chords based on intervals.
+Display chords.
 
 
 
